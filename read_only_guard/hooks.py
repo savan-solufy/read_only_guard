@@ -4,6 +4,7 @@ app_publisher = "Savan Pate"
 app_description = "Enforce full-system read-only access for selected ERPNext users across standard and custom DocTypes."
 app_email = "savan.p.solufy@solufy.com"
 app_license = "mit"
+required_apps = ["frappe"]
 
 # Apps
 # ------------------
@@ -86,7 +87,8 @@ app_license = "mit"
 # ------------
 
 # before_install = "read_only_guard.install.before_install"
-# after_install = "read_only_guard.install.after_install"
+after_install = "read_only_guard.install.after_install"
+after_migrate = "read_only_guard.install.after_migrate"
 
 # Uninstallation
 # ------------
@@ -130,9 +132,9 @@ app_license = "mit"
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
 # }
 #
-# has_permission = {
-# 	"Event": "frappe.desk.doctype.event.event.has_permission",
-# }
+has_permission = {
+	"*": "read_only_guard.access.has_permission",
+}
 
 # Document Events
 # ---------------
@@ -205,7 +207,7 @@ app_license = "mit"
 
 # Request Events
 # ----------------
-# before_request = ["read_only_guard.utils.before_request"]
+before_request = ["read_only_guard.access.apply_user_read_only_mode"]
 # after_request = ["read_only_guard.utils.after_request"]
 
 # Job Events
@@ -255,4 +257,3 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-
